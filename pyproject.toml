@@ -92,6 +92,7 @@ line-length = 88
 
 [tool.ruff.lint]
 select = [
+    "ANN",  # annotations on every function
     "B",  # flake8-bugbear
     "C",  # flake8-comprehensions
     "C90",  # mccabe
@@ -131,6 +132,7 @@ select = [
     "YTT",  # sys.version comparisons
 ]
 ignore = [
+    "ANN401",  # explicit Any is allowed where the type is truly dynamic
     "E501",  # line too long
 ]
 # en dashes in number ranges are intentional
@@ -149,4 +151,5 @@ missing-type-argument = "error"
 possibly-missing-attribute = "error"
 possibly-missing-import = "error"
 possibly-unresolved-reference = "error"
+unsound-return = "error"
 unsupported-dynamic-base = "error"

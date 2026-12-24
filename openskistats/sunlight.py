@@ -362,7 +362,7 @@ def get_solar_location_band(
         extent="season",
         freq="1min",
     ).interpolated_range
-    return (
+    solar_position: pl.DataFrame = (
         pvlib.location.Location(
             latitude=latitude, longitude=longitude, altitude=elevation
         )
@@ -370,6 +370,9 @@ def get_solar_location_band(
         .add_prefix("sun_")
         .reset_index(names="datetime")
         .pipe(pl.from_pandas)
+    )
+    return (
+        solar_position
         # restrict to daytime
         .filter(pl.col("sun_apparent_elevation") > 0)
         .select(

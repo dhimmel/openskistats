@@ -37,7 +37,7 @@ def get_date_offset_breaks_and_labels() -> tuple[list[int], list[str]]:
     Also return offset labels, which are the month and day of the first day of each month.
     Assumes a non-leap year.
     """
-    offset_breaks = [0]
+    offset_breaks: list[int] = [0]
     offset_labels = []
     for month_offset in range(12):
         month = (SEASON_ORIGIN_MONTH - 1 + month_offset) % 12 + 1
