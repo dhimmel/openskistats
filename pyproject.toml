@@ -59,10 +59,10 @@ typer = "==0.27.2"
 
 [tool.pixi.feature.dev.pypi-dependencies]
 mypy = "==2.3.1"
-prek = "==0.5.2"
-pytest = "==9.1.1"
-types-PyYAML = "==6.0.12.20260906"
-types-shapely = "==2.1.0.20260728"
+prek = "==0.6.2"
+pytest = "==9.2.0"
+types-PyYAML = "==6.0.12.20261220"
+types-shapely = "==2.2.0.20261204"
 
 [tool.pixi.environments]
 default = { features = ["dev"], solve-group = "default" }
