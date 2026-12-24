@@ -162,7 +162,7 @@ def load_skiway_trail_segments() -> pl.DataFrame:
     return (
         load_runs_pl(ski_area_filters=[pl.col("ski_area_name") == SKIWAY_NAME])
         .select("run_id", "run_coordinates_clean")
-        .explode("run_coordinates_clean")
+        .explode("run_coordinates_clean", empty_as_null=False, keep_nulls=False)
         .unnest("run_coordinates_clean")
         .sort("run_id", "index")
         .select(

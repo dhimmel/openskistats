@@ -76,6 +76,15 @@ production = { features = [], solve-group = "default" }
 [project.scripts]
 openskistats = "openskistats.commands:Commands.command"
 
+[tool.pytest]
+strict = true
+testpaths = ["openskistats"]
+filterwarnings = [
+    "error",
+    # patito calls explode without empty_as_null, whose default changes in polars 2
+    "ignore:In Polars 2.0, the default behavior for .empty_as_null.:DeprecationWarning:patito.validators",
+]
+
 [tool.ruff]
 target-version = "py314"
 line-length = 88
