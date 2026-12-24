@@ -7,7 +7,7 @@ Renovate dashboard: https://github.com/dhimmel/openskistats/issues/52
 - Keep React, React DOM, and their type packages compatible and update them together.
 - Refresh Python transitive dependencies with `pixi update` and frontend transitive dependencies with `pnpm --dir website update`, preserving exact direct pins and package-manager release-age checks.
   Follow `AGENTS.md` installation restrictions; `--no-install` for Pixi and `--lockfile-only --ignore-scripts` for pnpm allow lockfile work without installation.
-- Validate Python with `pixi run pytest` and `pixi run mypy openskistats`.
+- Validate Python with `pixi run pytest` and `pixi run ty check`.
   After installing the frontend lockfile, run `pixi run frontend test`, `pixi run frontend typecheck`, and `pixi run frontend build`.
 
 ## Deferred toolchain updates

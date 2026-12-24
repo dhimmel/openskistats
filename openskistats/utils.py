@@ -103,7 +103,9 @@ def pl_condense_run_difficulty(run_difficulty_col: str = "run_difficulty") -> pl
     )
 
 
-def gini_coefficient(values: npt.NDArray[np.float64] | list[float]) -> float:
+def gini_coefficient(
+    values: npt.NDArray[np.float64] | pl.Series | list[float],
+) -> float:
     """Compute the Gini coefficient of a list of values."""
     n = len(values)
     cumsum = np.cumsum(sorted(values))

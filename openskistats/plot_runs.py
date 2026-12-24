@@ -93,7 +93,7 @@ class RunLatitudeBearingHistogram:
             .with_columns(
                 pl.col("latitude_abs")
                 .cut(
-                    breaks=self.latitude_abs_breaks,
+                    breaks=self.latitude_abs_breaks.tolist(),
                     left_closed=True,
                     include_breaks=True,
                 )
@@ -412,7 +412,7 @@ def plot_run_difficulty_histograms_by_slope(
         .with_columns(
             run_slope_bin_center=pl.col("run_slope")
             .cut(
-                breaks=pl.int_range(0, 51, 1, eager=True),
+                breaks=range(51),
                 left_closed=True,
                 include_breaks=True,
             )
@@ -480,13 +480,13 @@ def plot_run_difficulty_histograms_by_slope(
         )
         + pn.scale_x_continuous(
             name="\nSlope",  # newline to prevent overplotting bug when axis_text_y=pn.element_blank()
-            breaks=np.arange(0, 90, 10),
+            breaks=range(0, 90, 10),
             labels=lambda values: [f"{x:.0f}°" for x in values],
             expand=(0, 0),
         )
         + pn.scale_y_continuous(
             name="Combined Vertical (km)",
-            labels=lambda values: [f"{x / 1_000:.0f}" for x in values],
+            labels=lambda values: [f"{float(x) / 1_000:.0f}" for x in values],
         )
         + pn.coord_cartesian(xlim=(0, 42))
         + pn.theme_bw()
@@ -598,7 +598,7 @@ class DifficultyByConventionRunMetrics:
             + pn.scale_size_continuous(
                 name="Runs",
                 range=(0.5, 8),
-                guide=pn.guide_legend(
+                guide=pn.guide_legend(  # ty: ignore[invalid-argument-type]
                     override_aes={
                         "color": ski_run_colors_bright.gray,
                         "fill": ski_run_colors_subtle.gray,

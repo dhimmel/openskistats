@@ -1,8 +1,9 @@
 import math
 import textwrap
+from collections.abc import Mapping
 from enum import IntEnum
 from functools import cache
-from typing import Any
+from typing import Any, cast
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -49,7 +50,8 @@ def plot_orientation(  # noqa: C901
     *,
     bin_counts: npt.NDArray[np.float64],
     bin_centers: npt.NDArray[np.float64],
-    color_to_bin_counts: dict[str, npt.NDArray[np.float64]] | None = None,
+    color_to_bin_counts: Mapping[str, npt.NDArray[np.float64] | pl.Series]
+    | None = None,
     ax: PolarAxes | None = None,
     figsize: tuple[float, float] = (4.5, 4.5),
     max_bin_count: float | None = None,
@@ -439,7 +441,9 @@ def subplot_orientations(
         .filter(pl.col("num_bins") == num_bins)
     )
     # plot each group's polar histogram
-    max_bin_count = None if free_y else dists_pl.get_column("bin_count").max()
+    max_bin_count = (
+        None if free_y else cast(float, dists_pl.get_column("bin_count").max())
+    )
     for subplot_ax, name in zip(axes.flat, names, strict=False):
         group_info = groups_pl.row(
             by_predicate=pl.col(grouping_col) == name, named=True

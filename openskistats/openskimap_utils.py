@@ -98,7 +98,7 @@ def download_openskimap_geojsons() -> None:
     """Download all OpenSkiMap geojson files."""
     download_infos = {}
     for name in ["lifts", "ski_areas", "runs"]:
-        info = download_openskimap_geojson(name)  # type: ignore [arg-type]
+        info = download_openskimap_geojson(name)
         download_infos[name] = info.to_dict()
     # write download info to disk
     get_openskimap_path("info").write_text(json.dumps(download_infos, indent=2) + "\n")
@@ -170,11 +170,11 @@ def load_downhill_runs_from_download_pl() -> pl.DataFrame:
     Rename columns for project nomenclature.
     """
     runs = load_runs_from_download()
-    rows = []
+    rows: list[dict[str, Any]] = []
     for run in runs:
         if run["geometry"]["type"] != "LineString":
             continue
-        row = {}
+        row: dict[str, Any] = {}
         run_properties = run["properties"]
         row["run_id"] = run_properties["id"]
         row["run_name"] = run_properties["name"]
@@ -471,8 +471,7 @@ def generate_openskimap_test_data() -> None:
     }
     assert len(test_ski_areas["features"]) == len(test_ski_area_names)
     test_ski_area_ids: list[str] = [
-        ski_area["properties"]["id"]  # type: ignore [index]
-        for ski_area in test_ski_areas["features"]
+        ski_area["properties"]["id"] for ski_area in test_ski_areas["features"]
     ]
 
     def filter_by_ski_areas_property(
@@ -493,12 +492,13 @@ def generate_openskimap_test_data() -> None:
         "type": "FeatureCollection",
         "features": filter_by_ski_areas_property(load_openskimap_geojson("lifts")),
     }
-    for name, data in [
-        ("ski_areas", test_ski_areas),
-        ("runs", test_runs),
-        ("lifts", test_lifts),
-    ]:
-        path = get_openskimap_path(name, testing=True)  # type: ignore [arg-type]
+    test_data: dict[Literal["ski_areas", "runs", "lifts"], dict[str, Any]] = {
+        "ski_areas": test_ski_areas,
+        "runs": test_runs,
+        "lifts": test_lifts,
+    }
+    for name, data in test_data.items():
+        path = get_openskimap_path(name, testing=True)
         logging.info(f"Writing {len(data['features']):,} {name} to {path}.")
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 

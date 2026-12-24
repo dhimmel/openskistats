@@ -17,6 +17,7 @@ from matplotlib.colors import to_hex, to_rgb, to_rgba
 from matplotlib.figure import Figure
 from matplotlib.patches import ArrowStyle, Polygon, Rectangle
 from matplotlib.path import Path as MatplotlibPath
+from matplotlib.projections.polar import PolarAxes
 
 from openskistats.bearing import cut_bearings_pl
 from openskistats.geometry import simplify_segments
@@ -523,7 +524,7 @@ def plot_skiway_trail_segments_and_rose(
             xytext=(row["longitude"], row["latitude"]),
             annotation_clip=False,
             arrowprops={
-                "arrowstyle": RoundTailArrowStyle(
+                "arrowstyle": RoundTailArrowStyle(  # ty: ignore[missing-argument]
                     tail_width=tail_width,
                     head_width=tail_width * SKIWAY_ARROW_HEAD_WIDTH_RATIO,
                     head_length=tail_width * SKIWAY_ARROW_HEAD_LENGTH_RATIO,
@@ -542,10 +543,11 @@ def plot_skiway_trail_segments_and_rose(
         )
     _plot_skiway_map_labels(ax=ax)
     rose_ax = fig.add_axes((0.4, 0.04, 0.4, 0.5), projection="polar")
+    assert isinstance(rose_ax, PolarAxes)
     plot_orientation(
         bin_counts=bearings["bin_count"].to_numpy(),
         bin_centers=bearings["bin_center"].to_numpy(),
-        ax=rose_ax,  # type: ignore[arg-type]
+        ax=rose_ax,
         color=_blend_on_white(MUTED_COLOR, alpha=SKIWAY_ARROW_ALPHA),
         margin_text={},
     )

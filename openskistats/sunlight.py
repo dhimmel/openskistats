@@ -7,7 +7,7 @@ from functools import cached_property, lru_cache
 from operator import itemgetter
 from pathlib import Path
 from time import perf_counter
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 import httpx2
 import matplotlib.pyplot as plt
@@ -95,7 +95,7 @@ def collapse_solar_irradiance(
         mean = df["poa_global"].mean()
         if mean is None:
             return -10_000.0  # sentinel value for missing data
-        return 24 * float(mean) / 1_000
+        return 24 * cast(float, mean) / 1_000
 
     return {
         "solar_irradiation_season": get_irradiation(irrad_df),
@@ -181,10 +181,8 @@ def get_clearsky(
         "sun_"
     )
     clearsky = location.get_clearsky(times, model="ineichen")
-    return (
-        pd.concat([solar_positions, clearsky], axis=1)
-        .reset_index(names="datetime")
-        .pipe(pl.from_pandas)
+    return pl.from_pandas(
+        pd.concat([solar_positions, clearsky], axis=1).reset_index(names="datetime")
     )
 
 
@@ -295,7 +293,7 @@ def add_solar_irradiation_columns(
     )
 
 
-def _get_solar_irradiation_cache_schema() -> dict[str, pl.DataType]:
+def _get_solar_irradiation_cache_schema() -> dict[str, type[pl.DataType]]:
     return {
         "segment_hash": pl.UInt64,
         "solar_cache_version": pl.UInt8,

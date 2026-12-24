@@ -52,8 +52,9 @@ def add_spatial_metric_columns(
             ),
             distance_vertical_drop=pl.col("distance_vertical").clip(lower_bound=0),
             # distance_vertical_gain=pl.col("distance_vertical").mul(-1).clip(lower_bound=0),
+            # osmnx types these functions for numpy arrays, but Series work too
             distance_horizontal=pl.col("_coord_struct").map_batches(
-                lambda x: great_circle(
+                lambda x: great_circle(  # ty: ignore[no-matching-overload]
                     lat1=x.struct.field("latitude_lag"),
                     lon1=x.struct.field("longitude_lag"),
                     lat2=x.struct.field("latitude"),
@@ -66,7 +67,7 @@ def add_spatial_metric_columns(
                 pl.col("distance_horizontal") ** 2 + pl.col("distance_vertical") ** 2
             ).sqrt(),
             bearing=pl.col("_coord_struct").map_batches(
-                lambda x: calculate_bearing(
+                lambda x: calculate_bearing(  # ty: ignore[no-matching-overload]
                     lat1=x.struct.field("latitude_lag"),
                     lon1=x.struct.field("longitude_lag"),
                     lat2=x.struct.field("latitude"),
@@ -284,7 +285,7 @@ def get_difficulty_color_to_bearing_bin_counts(
     bearing_pl: pl.DataFrame,
     convention: RunDifficultyConvention = RunDifficultyConvention.north_america,
 ) -> dict[str, pl.Series]:
-    return (  # type: ignore [no-any-return]
+    return (
         bearing_pl.select(
             "bin_count_other",
             "bin_count_easy",

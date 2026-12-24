@@ -50,12 +50,8 @@ def test_get_elevation_histogram_data(first_ski_area_id: str) -> None:
     assert histogram["elevation_bin_center"].unique().len() > 1
     assert (histogram["distance_vertical_drop"] > 0).all()
     # Conservation: proportional split must preserve total skiable vertical
-    assert (
-        abs(
-            histogram["distance_vertical_drop"].sum()
-            - segments["distance_vertical_drop"].sum()
-        )
-        < 0.01
+    assert histogram["distance_vertical_drop"].sum() == pytest.approx(
+        segments["distance_vertical_drop"].sum(), abs=0.01
     )
 
 
@@ -66,7 +62,9 @@ def test_get_elevation_histogram_data_distance_3d(first_ski_area_id: str) -> Non
         segments=segments, bin_width=25.0, metric="distance_3d"
     )
     assert not histogram.is_empty()
-    assert abs(histogram["distance_3d"].sum() - segments["distance_3d"].sum()) < 0.01
+    assert histogram["distance_3d"].sum() == pytest.approx(
+        segments["distance_3d"].sum(), abs=0.01
+    )
 
 
 def test_get_elevation_histogram_data_narrow_bins(first_ski_area_id: str) -> None:
@@ -96,7 +94,7 @@ def test_get_elevation_by_latitude_data() -> None:
 
     assert data["latitude_bin_center"].unique().sort().to_list() == [45.0]
     assert data["segment_elevation"].sort().to_list() == [200.0, 250.0]
-    assert abs(data["distance_vertical_drop"].sum() - 600.0) < 1e-9
+    assert data["distance_vertical_drop"].sum() == pytest.approx(600.0, abs=1e-9)
 
 
 def test_plot_elevation_by_latitude_violins(first_ski_area_id: str) -> None:

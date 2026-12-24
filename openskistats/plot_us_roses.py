@@ -155,8 +155,8 @@ def plot_us_state_roses() -> Figure:
     for row_index in range(TITLE_ROWS.start, TITLE_ROWS.stop):
         for col_index in range(TITLE_COLS.start, TITLE_COLS.stop):
             mosaic[row_index][col_index] = TITLE_KEY
-    axes = fig.subplot_mosaic(  # type: ignore[misc]
-        mosaic,  # type: ignore[arg-type]
+    axes = fig.subplot_mosaic(  # ty: ignore[no-matching-overload]
+        mosaic,
         empty_sentinel=".",
         per_subplot_kw={tuple(US_TILE_LAYOUT): {"projection": "polar"}},
     )
@@ -189,7 +189,7 @@ def plot_us_state_roses() -> Figure:
         _style_state_axes(
             ax=ax,
             abbreviation=abbreviation,
-            border_width=state_pl["border_width"].first(),
+            border_width=state_pl["border_width"].item(0),
         )
     title_ax = axes[TITLE_KEY]
     title_ax.set_axis_off()
