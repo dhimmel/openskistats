@@ -669,7 +669,7 @@ def ski_rose_the_world(min_combined_vertical: int = 10_000) -> None:
     with pdf_pages:
         for name, fig in figures.items():
             is_fixed_skiway_canvas = name == SKIWAY_FIGURE_STEM
-            pdf_pages.savefig(  # type: ignore[no-untyped-call]
+            pdf_pages.savefig(
                 fig,
                 facecolor="#FFFFFF",
                 bbox_inches=None if is_fixed_skiway_canvas else "tight",

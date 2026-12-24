@@ -19,7 +19,6 @@ from pathlib import Path
 from typing import Any, ClassVar, Literal
 
 import httpx2
-import numpy as np
 import plotnine as pn
 import polars as pl
 from bs4 import BeautifulSoup
@@ -156,7 +155,7 @@ class NewEnglandSkiHistoryTimelineScraper:
         rows = []
         for season in cls.get_all_seasons():
             for moment in ["opening", "closing"]:
-                scraper = cls(season=season, moment=moment)  # type: ignore [arg-type]
+                scraper = cls(season=season, moment=moment)
                 rows.extend(scraper.extract_ski_area_dates())
         rows.sort(key=lambda x: (x["ski_area_name"], x["date_iso"]))
         json_str = json.dumps(rows, indent=2, ensure_ascii=False)
@@ -273,7 +272,7 @@ def nesh_timelines_season_summary_plot() -> pn.ggplot:
             size=2.5,
             na_rm=True,
         )
-        + pn.scale_x_continuous(breaks=np.arange(1930, 2050, 10), name="")
+        + pn.scale_x_continuous(breaks=range(1930, 2050, 10), name="")
         + pn.scale_y_continuous(
             breaks=date_offset_breaks,
             labels=date_offset_labels,

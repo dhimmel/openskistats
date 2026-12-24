@@ -34,10 +34,10 @@ repos:
         types_or: [ python, jupyter ]
   - repo: local
     hooks:
-      - id: mypy
-        name: mypy
-        entry: pixi run mypy
+      - id: ty
+        name: ty
+        entry: pixi run ty check
         language: system
-        types_or: [ python, pyi ]
+        types_or: [ python, pyi, toml ]
         require_serial: true
-        pass_filenames: true
+        pass_filenames: false

@@ -60,7 +60,7 @@ class RunDifficultyConvention(StrEnum):
         return self.value.replace("_", " ").title()
 
     @classmethod
-    def display_names(cls) -> dict[RunDifficultyConvention, str]:
+    def display_names(cls) -> dict[str, str]:
         return {convention: convention.display_name() for convention in cls}
 
 
@@ -238,7 +238,7 @@ _solar_irradiation_description = (
 )
 
 
-class RunCoordinateModel(Model):  # type: ignore [misc]
+class RunCoordinateModel(Model):
     index: Annotated[
         int,
         Field(description="Zero-indexed order of the coordinate in the run."),
@@ -257,7 +257,7 @@ class RunCoordinateModel(Model):  # type: ignore [misc]
     ]
 
 
-class RunSegmentModel(Model):  # type: ignore [misc]
+class RunSegmentModel(Model):
     segment_hash: Annotated[
         int | None,
         Field(
@@ -339,7 +339,7 @@ class RunCoordinateSegmentModel(RunSegmentModel, RunCoordinateModel):
     pass
 
 
-class RunModel(Model):  # type: ignore [misc]
+class RunModel(Model):
     run_id: Annotated[
         str,
         Field(
@@ -404,7 +404,7 @@ class RunModel(Model):  # type: ignore [misc]
     ]
 
 
-class BearingStatsModel(Model):  # type: ignore [misc]
+class BearingStatsModel(Model):
     bearing_mean: Annotated[
         float | None,
         Field(
@@ -457,7 +457,7 @@ class BearingStatsModel(Model):  # type: ignore [misc]
     ]
 
 
-class SkiAreaBearingDistributionModel(Model):  # type: ignore [misc]
+class SkiAreaBearingDistributionModel(Model):
     num_bins: int = Field(
         description="Number of bins in the bearing distribution.",
         # multi-column primary key / uniqueness constraint
@@ -505,7 +505,7 @@ class SkiAreaBearingDistributionModel(Model):  # type: ignore [misc]
     )
 
 
-class SkiAreaBaseModel(Model):  # type: ignore [misc]
+class SkiAreaBaseModel(Model):
     ski_area_id: str = Field(
         unique=True,
         description="Unique OpenSkiMap identifier for a ski area.",

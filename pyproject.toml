@@ -58,9 +58,9 @@ rich= "==15.0.0"
 typer = "==0.27.2"
 
 [tool.pixi.feature.dev.pypi-dependencies]
-mypy = "==2.3.1"
 prek = "==0.6.2"
 pytest = "==9.2.0"
+ty = "==1.5.0"
 types-PyYAML = "==6.0.12.20261220"
 types-shapely = "==2.2.0.20261204"
 
@@ -135,22 +135,17 @@ ignore = [
 # en dashes in number ranges are intentional
 allowed-confusables = ["–"]
 
-[tool.mypy]
-python_version = "3.14"
-strict = true
-pretty = true
-show_error_context = true
+[tool.ty.terminal]
+error-on-warning = true
 
-# https://mypy.readthedocs.io/en/stable/config_file.html#using-a-pyproject-toml-file
-[[tool.mypy.overrides]]
-module = [
-    "IPython.*",
-    "networkx.*",
-    "pandas.*",
-    "patito.*",
-    "plotnine.*",
-    "polars.*",
-    "pvlib.*",
-]
-ignore_missing_imports = true
-follow_imports = "skip"
+# Opt-in rules that are off by default.
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+disjoint-cast = "error"
+division-by-zero = "error"
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-missing-attribute = "error"
+possibly-missing-import = "error"
+possibly-unresolved-reference = "error"
+unsupported-dynamic-base = "error"

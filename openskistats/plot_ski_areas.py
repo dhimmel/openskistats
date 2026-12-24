@@ -71,9 +71,9 @@ def plot_ski_area_metric_ecdfs(
             **{
                 f"ski_areas__combined_vertical__top_{label}_share": round(
                     1
-                    - vertical_ecdf.filter(pl.col("value_rank_pctl") <= 1 - share)[
-                        "value_cdf"
-                    ].max(),
+                    - vertical_ecdf.filter(pl.col("value_rank_pctl") <= 1 - share)
+                    .select(pl.max("value_cdf"))
+                    .item(),
                     4,
                 )
                 for label, share in [("decile", 0.10), ("percentile", 0.01)]

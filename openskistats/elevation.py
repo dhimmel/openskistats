@@ -8,7 +8,7 @@ latitude-binned elevation distributions across all ski-run segments.
 
 import textwrap
 from collections.abc import Sequence
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -386,8 +386,8 @@ def get_shared_axis_bounds(
         if segments.is_empty():
             continue
         if share_y:
-            elev_mins.append(float(segments["elevation"].min()))
-            elev_maxes.append(float(segments["elevation"].max()))
+            elev_mins.append(cast(float, segments["elevation"].min()))
+            elev_maxes.append(cast(float, segments["elevation"].max()))
         if share_x:
             bin_max = (
                 get_elevation_histogram_data(
@@ -397,7 +397,7 @@ def get_shared_axis_bounds(
                 .agg(pl.col(metric).sum())[metric]
                 .max()
             )
-            bin_maxes.append(float(bin_max or 0.0))
+            bin_maxes.append(cast(float, bin_max or 0.0))
 
     if share_y and not elev_mins:
         raise ValueError("No elevation data found for the supplied ski_area_ids.")
