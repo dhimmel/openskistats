@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 import time
 import zipfile
-from datetime import date
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -49,7 +49,7 @@ def get_deposit_readme_markdown(commit_sha: str) -> str:
     return f"""\
 # {DEPOSIT_TITLE}
 
-Archival snapshot of [OpenSkiStats](https://openskistats.org), deposited {date.today().isoformat()},
+Archival snapshot of [OpenSkiStats](https://openskistats.org), deposited {datetime.now(UTC).date().isoformat()},
 produced by [`dhimmel/openskistats@{commit_sha[:7]}`](https://github.com/dhimmel/openskistats/tree/{commit_sha}).{run_sentence}
 
 OpenSkiStats generates statistics on downhill ski slopes and areas worldwide
@@ -160,8 +160,8 @@ def get_deposit_metadata(commit_sha: str) -> dict[str, Any]:
     return {
         "resource_type": {"id": "dataset"},
         "title": DEPOSIT_TITLE,
-        "publication_date": date.today().isoformat(),
-        "version": date.today().isoformat(),
+        "publication_date": datetime.now(UTC).date().isoformat(),
+        "version": datetime.now(UTC).date().isoformat(),
         # Strip the README's title heading since the record page shows the title itself.
         "description": MarkdownIt().render(
             get_deposit_readme_markdown(commit_sha=commit_sha).removeprefix(

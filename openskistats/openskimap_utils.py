@@ -426,7 +426,7 @@ def _clean_coordinates(
         if len(coord) == 2:
             # missing elevation is coded as a (lon, lat) pair without elevation
             # https://github.com/russellporter/openskimap.org/issues/160
-            coord = (*coord, None)
+            continue
         lon, lat, ele = coord
         if ele is None:
             continue
@@ -478,12 +478,12 @@ def generate_openskimap_test_data() -> None:
     def filter_by_ski_areas_property(
         features: list[dict[str, Any]],
     ) -> list[dict[str, Any]]:
-        features_filtered = []
-        for feature in features:
-            for ski_area in feature["properties"]["skiAreas"]:
-                if ski_area["properties"]["id"] in test_ski_area_ids:
-                    features_filtered.append(feature)
-        return features_filtered
+        return [
+            feature
+            for feature in features
+            for ski_area in feature["properties"]["skiAreas"]
+            if ski_area["properties"]["id"] in test_ski_area_ids
+        ]
 
     test_runs = {
         "type": "FeatureCollection",

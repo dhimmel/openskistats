@@ -35,9 +35,8 @@ def create_networkx(
     for coordinates in runs:
         if len(coordinates) < 2:
             continue
-        coordinates = coordinates.copy()
-        lon_0, lat_0, elevation_0 = coordinates.pop(0)
-        for lon_1, lat_1, elevation_1 in coordinates:
+        (lon_0, lat_0, elevation_0), *remaining = coordinates
+        for lon_1, lat_1, elevation_1 in remaining:
             graph.add_edge(
                 (lon_0, lat_0),
                 (lon_1, lat_1),

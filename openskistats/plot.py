@@ -324,7 +324,8 @@ def _add_polar_y_ticks(
     title: str | None = None,
     label_ticks_at: tuple[int, ...] = (0, 90),
 ) -> None:
-    """Add radial ticks and optional title to polar plot.
+    """
+    Add radial ticks and optional title to polar plot.
 
     Parameters
     ----------
@@ -439,7 +440,7 @@ def subplot_orientations(
     )
     # plot each group's polar histogram
     max_bin_count = None if free_y else dists_pl.get_column("bin_count").max()
-    for ax, name in zip(axes.flat, names, strict=False):
+    for subplot_ax, name in zip(axes.flat, names, strict=False):
         group_info = groups_pl.row(
             by_predicate=pl.col(grouping_col) == name, named=True
         )
@@ -454,7 +455,7 @@ def subplot_orientations(
                 or group_info["osm_run_convention"]
                 or RunDifficultyConvention.north_america,
             ),
-            ax=ax,
+            ax=subplot_ax,
             max_bin_count=max_bin_count,
             title=name,
             title_font_size=18,

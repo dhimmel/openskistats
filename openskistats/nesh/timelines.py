@@ -13,7 +13,7 @@ import json
 import logging
 import time
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, ClassVar, Literal
@@ -147,7 +147,7 @@ class NewEnglandSkiHistoryTimelineScraper:
 
     @staticmethod
     def get_all_seasons(starting_year: int = 1936) -> list[int]:
-        current_year = date.today().year
+        current_year = datetime.now(UTC).year
         return list(range(starting_year, current_year + 1))
 
     @classmethod
@@ -165,7 +165,7 @@ class NewEnglandSkiHistoryTimelineScraper:
 
 
 def read_nesh_timelines() -> pl.DataFrame:
-    df = (
+    return (
         pl.read_json(NewEnglandSkiHistoryTimelineScraper.JSON_PATH)
         .unique(maintain_order=True)
         .pivot(
@@ -183,7 +183,6 @@ def read_nesh_timelines() -> pl.DataFrame:
             skimap_url=pl.col("ski_area_page").replace_strict(nesh_to_skimap),
         )
     )
-    return df
 
 
 def read_nesh_timelines_skimap_key() -> pl.DataFrame:
