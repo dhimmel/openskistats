@@ -219,7 +219,7 @@ def get_ski_area_summary_frame(ski_areas: pl.DataFrame) -> pl.DataFrame:
         )
         .pivot(on="proportion_name", index="ski_area_id", values="bin_proportion")
     )
-    summary = (
+    return (
         ski_areas.filter(pl.col("ski_area_name").is_not_null())
         .join(bearing_proportions, on="ski_area_id", how="left")
         .select(*SkiAreaSummary.model_fields)
@@ -251,7 +251,6 @@ def get_ski_area_summary_frame(ski_areas: pl.DataFrame) -> pl.DataFrame:
         )
         .sort("ski_area_id")
     )
-    return summary
 
 
 def create_ski_area_summary_export(

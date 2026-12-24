@@ -584,18 +584,18 @@ def ski_rose_the_world(min_combined_vertical: int = 10_000) -> None:
         groups_pl.write_parquet(
             file=get_images_data_directory().joinpath(f"{name}.parquet")
         )
-        groups_pl = groups_pl.filter(
+        plotted_groups_pl = groups_pl.filter(
             pl.col("combined_vertical") >= min_combined_vertical
         )
-        if groups_pl.is_empty():
+        if plotted_groups_pl.is_empty():
             logging.info(
                 f"Skipping {grouping_col} plot which returns no groups with combined_vertical >= {min_combined_vertical:,} m."
             )
             continue
         fig = subplot_orientations(
-            groups_pl=groups_pl,
+            groups_pl=plotted_groups_pl,
             grouping_col=grouping_col,
-            n_cols=min(4, len(groups_pl)),
+            n_cols=min(4, len(plotted_groups_pl)),
             free_y=True,
         )
         figures[name] = fig

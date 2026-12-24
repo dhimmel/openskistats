@@ -5,7 +5,7 @@ from typing import Any, NamedTuple
 import polars as pl
 import pytest
 
-import openskistats.ski_area_roses as ski_area_roses
+from openskistats import ski_area_roses
 
 
 class RoseInputs(NamedTuple):

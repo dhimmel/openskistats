@@ -204,11 +204,10 @@ class SkiAreaSubsetPlot:
     @classmethod
     def plot_rose_grid(cls) -> Figure:
         ski_areas = cls.get_ski_areas_df()
-        fig = subplot_orientations(
+        return subplot_orientations(
             groups_pl=ski_areas,
             grouping_col="ski_area_name",
             sort_groups=False,
             plot_solar_band=True,
             color_convention=None,
         )
-        return fig

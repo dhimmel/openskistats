@@ -22,7 +22,7 @@ def _read_variables() -> dict[str, Any]:
 
 
 def read_variable(key: str, format_spec: str | None = None) -> Any:
-    """key supports nested access with __ notation"""
+    """`key` supports nested access with __ notation"""
     variable = _read_variables()
     for part in key.split("__"):
         variable = variable[part]
@@ -32,7 +32,7 @@ def read_variable(key: str, format_spec: str | None = None) -> Any:
 
 
 def set_variables(**kwargs: Any) -> None:
-    """key supports nested access with __ notation"""
+    """`key` supports nested access with __ notation"""
     variables = _read_variables()
     for key, value in kwargs.items():
         parts = key.split("__")

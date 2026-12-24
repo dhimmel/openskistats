@@ -219,7 +219,7 @@ def load_skiway_lift_coordinates() -> pl.DataFrame:
     )
 
 
-class RoundTailArrowStyle(ArrowStyle._Base):  # noqa: SLF001
+class RoundTailArrowStyle(ArrowStyle._Base):
     """
     Arrow drawn as a single filled polygon:
     a straight shaft with a rounded tail cap, like a round-capped stroke,

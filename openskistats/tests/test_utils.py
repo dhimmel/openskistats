@@ -44,7 +44,7 @@ def test_pl_weighted_mean() -> None:
 
 
 def test_pl_condense_run_difficulty() -> None:
-    difficulties = list(SkiRunDifficulty) + [None]
+    difficulties = [*SkiRunDifficulty, None]
     result = (
         pl.DataFrame(
             {"run_difficulty": difficulties},
@@ -65,7 +65,7 @@ def test_pl_condense_run_difficulty() -> None:
 
 
 @pytest.mark.parametrize(
-    "values,expected",
+    ("values", "expected"),
     [
         pytest.param([5.0, 5.0, 5.0, 5.0], 0.0, id="equal_values"),
         pytest.param([100.0, 0.0, 0.0, 0.0], 0.75, id="max_inequality"),

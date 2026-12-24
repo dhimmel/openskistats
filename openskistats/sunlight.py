@@ -81,10 +81,9 @@ def compute_solar_irradiance(
         dhi=clearsky_df["dhi"],  # direct horizontal irradiance
         surface_type="snow",
     )
-    irrad_df = clearsky_df.hstack(pl.from_dict(irrad_dict)).with_columns(
+    return clearsky_df.hstack(pl.from_dict(irrad_dict)).with_columns(
         is_solstice=pl.col("datetime").dt.date() == ski_season.solstice,
     )
-    return irrad_df
 
 
 def collapse_solar_irradiance(
@@ -305,7 +304,7 @@ def _get_solar_irradiation_cache_schema() -> dict[str, pl.DataType]:
     }
 
 
-def _get_runs_cache_path(skip_cache: bool = False) -> str | None | Path:
+def _get_runs_cache_path(skip_cache: bool = False) -> str | Path | None:
     from openskistats.analyze import get_runs_parquet_path
 
     if skip_cache or running_in_test():
@@ -382,7 +381,7 @@ def get_solar_location_band(
             pl.col("sun_apparent_zenith").alias("sun_zenith"),
             "sun_azimuth",
             sun_azimuth_bin_center=pl.col("sun_azimuth")
-            .cut(breaks=list(range(0, 361)), left_closed=True, include_breaks=True)
+            .cut(breaks=list(range(361)), left_closed=True, include_breaks=True)
             .struct.field("breakpoint")
             .sub(0.5),
         )
@@ -687,15 +686,15 @@ def create_combined_solar_plots() -> Figure:
     # Plot instant irradiance plots
     _, mesh1 = plotters[0].plot(fig=fig, ax=ax1, vmax=max_value_instant)
     ax1.set_title("Winter Solstice Morning")
-    _, mesh2 = plotters[1].plot(fig=fig, ax=ax2, vmax=max_value_instant)
+    plotters[1].plot(fig=fig, ax=ax2, vmax=max_value_instant)
     ax2.set_title("Closing Day Afternoon")
-    _, mesh4 = plotters[3].plot(fig=fig, ax=ax4, vmax=max_value_instant)
-    _, mesh5 = plotters[4].plot(fig=fig, ax=ax5, vmax=max_value_instant)
+    plotters[3].plot(fig=fig, ax=ax4, vmax=max_value_instant)
+    plotters[4].plot(fig=fig, ax=ax5, vmax=max_value_instant)
 
     # Plot season average plots
     _, mesh3 = plotters[2].plot(fig=fig, ax=ax3, vmax=max_value_season)
     ax3.set_title("Entire Season")
-    _, mesh6 = plotters[5].plot(fig=fig, ax=ax6, vmax=max_value_season)
+    plotters[5].plot(fig=fig, ax=ax6, vmax=max_value_season)
 
     # Add colorbars to each subfigure
     subfig_instant.colorbar(

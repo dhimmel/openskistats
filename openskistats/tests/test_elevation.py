@@ -135,7 +135,7 @@ def _split_segment(
 
 
 @pytest.mark.parametrize(
-    "elevation, distance_vertical, value, expected_bins",
+    ("elevation", "distance_vertical", "value", "expected_bins"),
     [
         pytest.param(
             210.0,
@@ -198,7 +198,7 @@ def test_split_segment_shape(
 
 
 @pytest.mark.parametrize(
-    "elevation, distance_vertical, value",
+    ("elevation", "distance_vertical", "value"),
     [
         pytest.param(300.0, -73.0, 55.0, id="crosses_several_bins"),
         pytest.param(100.0, 0.0, 10.0, id="flat"),
