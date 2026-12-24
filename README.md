@@ -40,7 +40,7 @@ pixi install
 pixi run frontend install
 
 # install the pre-commit git hooks
-prek install
+pixi run prek install
 ```
 
 Pixi pins Node and pnpm, while `website/package.json` and `website/pnpm-lock.yaml` pin the JavaScript packages.
@@ -92,12 +92,12 @@ pytest
 pixi run frontend test
 pixi run frontend typecheck
 
-# run the full pre-commit suite
+# run the full pre-commit suite, including the ty type checker
 prek run --all-files
 ```
 
 Rendering the website runs `pixi run frontend build` as a Quarto pre-render step,
-which bundles `website/tables/` to `data/webapp/ski-areas/table.bundle.js`.
+which bundles `website/tables/` to `data/webapp/common/table.bundle.js`.
 To render the website, use either:
 
 ```shell
