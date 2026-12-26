@@ -1,0 +1,111 @@
+hemisphere:
+  north_over_south:
+    combined_distance: 44.39120101928711
+    combined_vertical: 40.86650085449219
+    coordinate_count: 48.0811
+    lift_count: 49.8347
+    run_count: 45.8454
+    segment_count: 48.2449
+    ski_areas_count: 63.4844
+latitude:
+  between_20_30:
+    poleward_affinity: 0.4303
+  between_30_40:
+    poleward_affinity: 0.3844
+  between_35_50:
+    combined_vertical_prop: 0.8470327854156494
+  between_40_50:
+    combined_vertical_prop: 0.7200392484664917
+    poleward_affinity: 0.2607
+  between_45_48:
+    combined_vertical_prop: 0.4214017391204834
+  between_50_60:
+    poleward_affinity: 0.2074
+  between_60_70:
+    poleward_affinity: 0.0451
+  between_70_80:
+    poleward_affinity: -0.64
+openskimap:
+  countries:
+    counts:
+      ski_areas_04_downhill_operating_1_lift: 70
+  lifts:
+    counts:
+      01_raw: 33505
+      01_raw_by_geometry:
+        LineString: 33505
+    download:
+      checksum_sha256: f637b8ebedae4f53c4894633186ba03a577fdcfa47f657093f3c423a1a4c30a1
+      compressed_size_mb: 11.687881469726562
+      content_size_mb: 122.52327156066895
+      downloaded: '2026-12-26T15:59:15+00:00'
+      last_modified: '2026-12-26T06:13:06+00:00'
+      relative_path: data/openskimap/lifts.geojson.zst
+      url: https://tiles.openskimap.org/geojson/lifts.geojson
+  runs:
+    coordinates:
+      counts:
+        01_raw: 6739107
+        02_clean: 6739105
+        03_downhill_raw: 1466567
+        04_downhill_clean: 1466565
+    counts:
+      01_raw: 234165
+      01_raw_by_geometry:
+        LineString: 219547
+        Polygon: 14618
+      02_linestring: 219547
+      03_downhill: 99134
+    distance:
+      3d:
+        04_downhill_clean: 54747904.0
+      vertical:
+        04_downhill_clean: 11387862.0
+    download:
+      checksum_sha256: 7c015cb81dc8e8d636415e8e98b4dda27154e1fa463aa7d53474ae7113c177df
+      compressed_size_mb: 117.64711952209473
+      content_size_mb: 833.5542554855347
+      downloaded: '2026-12-26T16:00:17+00:00'
+      last_modified: '2026-12-26T06:13:11+00:00'
+      relative_path: data/openskimap/runs.geojson.zst
+      url: https://tiles.openskimap.org/geojson/runs.geojson
+    segments:
+      counts:
+        04_downhill_clean: 1367431
+  ski_areas:
+    counts:
+      01_raw: 12405
+      01_raw_by_geometry:
+        MultiPolygon: 43
+        Point: 9152
+        Polygon: 3210
+      02_downhill: 6892
+      04_downhill_operating_1_lift: 5126
+      04_downhill_operating_1_lift_us: 518
+      05_downhill_operating_5_lift: 1653
+    download:
+      checksum_sha256: 4b2de80a469170775c45bec0ccd37b1ba6c4e7501394c94be71e1ed56b3e167d
+      compressed_size_mb: 3.1910953521728516
+      content_size_mb: 20.42838478088379
+      downloaded: '2026-12-26T16:00:04+00:00'
+      last_modified: '2026-12-26T06:13:06+00:00'
+      relative_path: data/openskimap/ski_areas.geojson.zst
+      url: https://tiles.openskimap.org/geojson/ski_areas.geojson
+orientation:
+  eastward_affinity: 0.0967
+  poleward_affinity: 0.2651
+  poleward_share: 0.6715
+ski_areas:
+  combined_vertical:
+    top_decile_share: 0.712
+    top_percentile_share: 0.2448
+  gini:
+    combined_distance: 0.8194
+    combined_vertical: 0.8283
+    coordinate_count: 0.8343
+    lift_count: 0.6686
+    run_count: 0.7947
+    segment_count: 0.838
+    vertical_drop: 0.6727
+sunlight:
+  season_duration_days: 121
